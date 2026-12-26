@@ -61,14 +61,35 @@ clone_or_update() {
 
 install_package() {
     echo "[GamePerf] Installing Python package..."
-    if command_exists pip3; then
-        pip3 install --user "$INSTALL_DIR"
-    elif command_exists pip; then
-        pip install --user "$INSTALL_DIR"
-    else
-        echo "[GamePerf] Error: pip not found. Please install python3-pip."
-        exit 1
+
+    # PEP 668: externally-managed-environment. Prefer pipx for user apps.
+    if command_exists pipx; then
+        echo "[GamePerf] Using pipx to install..."
+        pipx install "$INSTALL_DIR"
+        return
     fi
+
+    # Fallback: try pip with --break-system-packages on externally-managed systems
+    if command_exists pip3; then
+        if pip3 install --user "$INSTALL_DIR" 2>/dev/null; then
+            return
+        fi
+        echo "[GamePerf] --user install failed, trying --break-system-packages..."
+        pip3 install --break-system-packages "$INSTALL_DIR"
+        return
+    fi
+
+    if command_exists pip; then
+        if pip install --user "$INSTALL_DIR" 2>/dev/null; then
+            return
+        fi
+        echo "[GamePerf] --user install failed, trying --break-system-packages..."
+        pip install --break-system-packages "$INSTALL_DIR"
+        return
+    fi
+
+    echo "[GamePerf] Error: pip not found. Please install python3-pip or pipx."
+    exit 1
 }
 
 create_desktop_entry() {
