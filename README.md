@@ -3,6 +3,22 @@
 A Linux desktop app (Python 3 + GTK4/libadwaita) that improves gaming performance
 through safe, reversible tweaks. Supports Ubuntu, Fedora, and Arch.
 
+## Quick Install
+
+```bash
+# Install
+curl -fsSL https://raw.githubusercontent.com/mikelzarb013/GamePref/main/install.sh | bash
+
+# Update
+curl -fsSL https://raw.githubusercontent.com/mikelzarb013/GamePref/main/update.sh | bash
+
+# Uninstall
+curl -fsSL https://raw.githubusercontent.com/mikelzarb013/GamePref/main/uninstall.sh | bash
+```
+
+Run with: `gameperf`  
+Dry-run mode: `gameperf --dry-run`
+
 ## Features
 
 ### Detection
@@ -49,21 +65,22 @@ compositor pausing (placebo/risky).
 
 ## Installation
 
+The recommended install is via curl (see Quick Install above). For manual source install:
+
 ```bash
-# From source
-git clone <repo>
-cd gameperf
+git clone https://github.com/mikelzarb013/GamePref.git
+cd GamePref
 pip install -e .
 gameperf
 ```
 
 ## Dry-run mode
 
+Preview all commands without executing:
+
 ```bash
 gameperf --dry-run
 ```
-
-All commands are previewed but not executed.
 
 ## Research Basis
 
