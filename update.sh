@@ -26,12 +26,12 @@ echo "[GamePerf] Reinstalling Python package..."
 if command_exists pipx 2>/dev/null; then
     pipx install --force "$INSTALL_DIR"
 elif command_exists pip3 2>/dev/null; then
-    if ! pip3 install --user "$INSTALL_DIR" 2>/dev/null; then
-        pip3 install --break-system-packages "$INSTALL_DIR"
+    if ! pip3 install --break-system-packages "$INSTALL_DIR" 2>/dev/null; then
+        pip3 install --user "$INSTALL_DIR"
     fi
 elif command_exists pip 2>/dev/null; then
-    if ! pip install --user "$INSTALL_DIR" 2>/dev/null; then
-        pip install --break-system-packages "$INSTALL_DIR"
+    if ! pip install --break-system-packages "$INSTALL_DIR" 2>/dev/null; then
+        pip install --user "$INSTALL_DIR"
     fi
 else
     echo "[GamePerf] Error: pip not found."

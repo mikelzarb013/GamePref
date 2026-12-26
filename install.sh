@@ -69,22 +69,24 @@ install_package() {
         return
     fi
 
-    # Fallback: try pip with --break-system-packages on externally-managed systems
+    # PEP 668 systems block --user outright; --break-system-packages is the
+    # sanctioned override. Try it first on modern distros (Ubuntu 24.04+,
+    # Debian 12+, Fedora, etc.), then fall back to --user for older systems.
     if command_exists pip3; then
-        if pip3 install --user "$INSTALL_DIR" 2>/dev/null; then
+        if pip3 install --break-system-packages "$INSTALL_DIR" 2>/dev/null; then
             return
         fi
-        echo "[GamePerf] --user install failed, trying --break-system-packages..."
-        pip3 install --break-system-packages "$INSTALL_DIR"
+        echo "[GamePerf] --break-system-packages failed, trying --user..."
+        pip3 install --user "$INSTALL_DIR"
         return
     fi
 
     if command_exists pip; then
-        if pip install --user "$INSTALL_DIR" 2>/dev/null; then
+        if pip install --break-system-packages "$INSTALL_DIR" 2>/dev/null; then
             return
         fi
-        echo "[GamePerf] --user install failed, trying --break-system-packages..."
-        pip install --break-system-packages "$INSTALL_DIR"
+        echo "[GamePerf] --break-system-packages failed, trying --user..."
+        pip install --user "$INSTALL_DIR"
         return
     fi
 
