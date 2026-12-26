@@ -6,6 +6,10 @@ set -euo pipefail
 INSTALL_DIR="${GAMEPERF_INSTALL_DIR:-$HOME/.local/share/gameperf}"
 BIN_DIR="${GAMEPERF_BIN_DIR:-$HOME/.local/bin}"
 
+command_exists() {
+    command -v "$1" >/dev/null 2>&1
+}
+
 echo "========================================="
 echo "  GamePerf Updater"
 echo "========================================="
