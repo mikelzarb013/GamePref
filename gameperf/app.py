@@ -72,6 +72,10 @@ def main():
     log_info(f"Environment: GDK_BACKEND={os.environ.get('GDK_BACKEND', 'unset')}")
 
     app = GamePerfApplication(dry_run=args.dry_run)
+    log_info(f"Calling app.register()...")
+    registered = app.register(None)
+    log_info(f"register() returned: {registered}")
+    log_info(f"Calling app.run()...")
     return app.run(sys.argv)
 
 
