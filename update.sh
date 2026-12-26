@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
 # GamePerf updater
 # Usage: curl -fsSL https://raw.githubusercontent.com/mikelzarb013/GamePref/main/update.sh | bash
-set -euo pipefail
+set -uo pipefail
 
 INSTALL_DIR="${GAMEPERF_INSTALL_DIR:-$HOME/.local/share/gameperf}"
 BIN_DIR="${GAMEPERF_BIN_DIR:-$HOME/.local/bin}"
-
-command_exists() {
-    command -v "$1" >/dev/null 2>&1
-}
 
 echo "========================================="
 echo "  GamePerf Updater"
@@ -27,18 +23,23 @@ git -C "$INSTALL_DIR" pull
 echo "[GamePerf] Reinstalling Python package..."
 
 # PEP 668: externally-managed-environment
-if command_exists pipx 2>/dev/null; then
-    pipx install --force "$INSTALL_DIR"
-elif command_exists pip3 2>/dev/null; then
-    if ! pip3 install --break-system-packages "$INSTALL_DIR" 2>/dev/null; then
-        pip3 install --user "$INSTALL_DIR"
+INSTALLED=false
+if command -v pipx >/dev/null 2>&1; then
+    pipx install --force "$INSTALL_DIR" && INSTALLED=true
+elif command -v pip3 >/dev/null 2>&1; then
+    pip3 install --break-system-packages "$INSTALL_DIR" 2>/dev/null && INSTALLED=true
+    if [ "$INSTALLED" = false ]; then
+        pip3 install --user "$INSTALL_DIR" 2>/dev/null && INSTALLED=true
     fi
-elif command_exists pip 2>/dev/null; then
-    if ! pip install --break-system-packages "$INSTALL_DIR" 2>/dev/null; then
-        pip install --user "$INSTALL_DIR"
+elif command -v pip >/dev/null 2>&1; then
+    pip install --break-system-packages "$INSTALL_DIR" 2>/dev/null && INSTALLED=true
+    if [ "$INSTALLED" = false ]; then
+        pip install --user "$INSTALL_DIR" 2>/dev/null && INSTALLED=true
     fi
-else
-    echo "[GamePerf] Error: pip not found."
+fi
+
+if [ "$INSTALLED" = false ]; then
+    echo "[GamePerf] Error: pip install failed."
     exit 1
 fi
 
