@@ -796,7 +796,7 @@ class GamePerfWindow(Adw.ApplicationWindow):
             buffer.set_text(content)
             # Scroll to end
             end_iter = buffer.get_end_iter()
-            self.log_view.scroll_to_iter(end_iter, 0)
+            self.log_view.scroll_to_iter(end_iter, 0.0, True, 0.0, 0.0, 1.0)
         except OSError:
             buffer = self.log_view.get_buffer()
             buffer.set_text("No logs yet.")
