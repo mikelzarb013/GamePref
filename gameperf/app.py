@@ -39,6 +39,7 @@ class GamePerfApplication(Adw.Application):
 
     def do_activate(self):
         win = GamePerfWindow(application=self, dry_run=self.dry_run)
+        self.add_window(win)
         win.present()
 
     def _on_quit(self, action, param):
