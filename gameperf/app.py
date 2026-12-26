@@ -23,7 +23,7 @@ class GamePerfApplication(Adw.Application):
     def __init__(self, dry_run: bool = False):
         super().__init__(
             application_id="com.example.GamePerf",
-            flags=Gio.ApplicationFlags.DEFAULT_FLAGS,
+            flags=Gio.ApplicationFlags.NON_UNIQUE,
         )
         self.dry_run = dry_run
         log_info(f"GamePerf application starting (dry_run={dry_run})")
