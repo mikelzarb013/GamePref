@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # GamePerf installer
 # Usage: curl -fsSL https://raw.githubusercontent.com/mikelzarb013/GamePref/main/install.sh | bash
-set -euo pipefail
+set -uo pipefail
 
 REPO="https://github.com/mikelzarb013/GamePref.git"
 INSTALL_DIR="${GAMEPERF_INSTALL_DIR:-$HOME/.local/share/gameperf}"
@@ -69,29 +69,28 @@ install_package() {
         return
     fi
 
+    INSTALLED=false
     # PEP 668 systems block --user outright; --break-system-packages is the
     # sanctioned override. Try it first on modern distros (Ubuntu 24.04+,
     # Debian 12+, Fedora, etc.), then fall back to --user for older systems.
     if command_exists pip3; then
-        if pip3 install --break-system-packages "$INSTALL_DIR" 2>/dev/null; then
-            return
+        pip3 install --break-system-packages "$INSTALL_DIR" 2>/dev/null && INSTALLED=true
+        if [ "$INSTALLED" = false ]; then
+            pip3 install --user "$INSTALL_DIR" 2>/dev/null && INSTALLED=true
         fi
-        echo "[GamePerf] --break-system-packages failed, trying --user..."
-        pip3 install --user "$INSTALL_DIR"
-        return
     fi
 
-    if command_exists pip; then
-        if pip install --break-system-packages "$INSTALL_DIR" 2>/dev/null; then
-            return
+    if [ "$INSTALLED" = false ] && command_exists pip; then
+        pip install --break-system-packages "$INSTALL_DIR" 2>/dev/null && INSTALLED=true
+        if [ "$INSTALLED" = false ]; then
+            pip install --user "$INSTALL_DIR" 2>/dev/null && INSTALLED=true
         fi
-        echo "[GamePerf] --break-system-packages failed, trying --user..."
-        pip install --user "$INSTALL_DIR"
-        return
     fi
 
-    echo "[GamePerf] Error: pip not found. Please install python3-pip or pipx."
-    exit 1
+    if [ "$INSTALLED" = false ]; then
+        echo "[GamePerf] Error: pip install failed. Try installing pipx or python3-pip."
+        exit 1
+    fi
 }
 
 create_desktop_entry() {
