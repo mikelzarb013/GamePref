@@ -25,23 +25,34 @@ class GamePerfWindow(Adw.ApplicationWindow):
     """Main application window."""
 
     def __init__(self, application: Adw.Application, dry_run: bool = False):
+        log_info("Window constructor starting")
         super().__init__(application=application)
         self.set_title("GamePerf - Gaming Performance Optimiser")
         self.set_default_size(1000, 700)
 
         self.dry_run = dry_run
         self.engine = TweakEngine(dry_run=dry_run)
+        log_info("TweakEngine created")
         self.preset_mgr = PresetManager()
+        log_info("PresetManager created")
         self.kernel_mgr = KernelManager(dry_run=dry_run)
+        log_info("KernelManager created")
 
         # Detect system
+        log_info("Detecting system...")
         self.system_info: SystemInfo = detect_system()
+        log_info(f"System detection done: {self.system_info}")
 
         self._build_ui()
+        log_info("UI built")
         self._populate_detection()
+        log_info("Detection populated")
         self._populate_tweaks()
+        log_info("Tweaks populated")
         self._populate_presets()
+        log_info("Presets populated")
         self._populate_kernel()
+        log_info("Kernel populated")
 
     # ------------------------------------------------------------------
     # UI construction
